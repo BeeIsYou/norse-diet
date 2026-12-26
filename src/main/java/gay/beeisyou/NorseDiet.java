@@ -20,6 +20,7 @@ public class NorseDiet implements ModInitializer {
 	public void onInitialize() {
 		DietCommands.init();
 		AbstractFoodEffect.init();
+		DietAttributes.init();
 		PayloadTypeRegistry.clientboundPlay().register(ClientboundDietDataPacket.TYPE, ClientboundDietDataPacket.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ClientboundFoodEffectsPacket.TYPE, ClientboundFoodEffectsPacket.CODEC);
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("food_data"), new FoodEffectReloadListener());

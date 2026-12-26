@@ -6,6 +6,7 @@
     "FoodDataMixin",
     "FoodPropertiesMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
     "PlayerListMixin",
     "PlayerMixin",
     "ServerPlayerMixin"

@@ -1,12 +1,15 @@
 package gay.beeisyou.diet;
 
+import gay.beeisyou.DietAttributes;
 import gay.beeisyou.NorseDiet;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import java.util.List;
 import java.util.Optional;
 
 public class DietData {
@@ -52,21 +55,23 @@ public class DietData {
         return this.foodList.isPresent();
     }
 
-    public void activate(Player player) {
-        if (this.foodList.isEmpty()) {
-            this.foodList = Optional.of(new EatenFoodList(player));
-        }
-        player.getAttribute(Attributes.MAX_HEALTH).addOrReplacePermanentModifier(HEALTH_PENALTY);
-    }
-
-    public void deactivate(Player player) {
-        if (this.foodList.isPresent()) {
-            for (Optional<EatenFood> food : this.foodList.get().foods()) {
-                food.ifPresent(eatenFood -> eatenFood.effects.remove(player, eatenFood));
+    public void setFoodListSize(Player player) {
+        int size = Mth.floor(player.getAttribute(DietAttributes.FOOD_SLOTS).getValue());
+        if (size == 0) {
+            if (this.foodList.isPresent()) {
+                for (Optional<EatenFood> food : this.foodList.get().foods()) {
+                    food.ifPresent(eatenFood -> eatenFood.remove(player));
+                }
             }
+            this.foodList = Optional.empty();
+            player.getAttribute(Attributes.MAX_HEALTH).removeModifier(HEALTH_PENALTY);
+        } else {
+            if (this.foodList.isEmpty()) {
+                this.foodList = Optional.of(new EatenFoodList(List.of()));
+            }
+            this.foodList.get().resizeTo(player, size);
+            player.getAttribute(Attributes.MAX_HEALTH).addOrReplacePermanentModifier(HEALTH_PENALTY);
         }
-        this.foodList = Optional.empty();
-        player.getAttribute(Attributes.MAX_HEALTH).removeModifier(HEALTH_PENALTY);
     }
 
     public void readAdditionalSaveData(final ValueInput input) {

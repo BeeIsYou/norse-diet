@@ -1,5 +1,6 @@
 package gay.beeisyou.client.datagen;
 
+import gay.beeisyou.DietAttributes;
 import gay.beeisyou.NorseDiet;
 import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -39,6 +40,10 @@ public class NorseDietFoods extends FoodDataGenerator {
         new Builder(NorseDiet.id("honey_bottle"), 20*60*5)
                 .item(Items.HONEY_BOTTLE)
                 .attributeEffect(Attributes.MAX_HEALTH, 4, AttributeModifier.Operation.ADD_VALUE)
+                .apply(provider);
+
+        new Builder(Items.SWEET_BERRIES, 20*60*5)
+                .attributeEffect(DietAttributes.HEALTH_PER_MINUTE, 2, AttributeModifier.Operation.ADD_VALUE)
                 .apply(provider);
     }
 }

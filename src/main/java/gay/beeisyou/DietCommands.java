@@ -8,9 +8,14 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 
 public class DietCommands {
+    public static Identifier COMMAND_SLOTS = NorseDiet.id("command_slots");
+
     public static void init() {
         CommandRegistrationCallback.EVENT.register((
                 (dispatcher, buildContext, selection) -> {
@@ -27,12 +32,12 @@ public class DietCommands {
     private static int toggleDiet(CommandContext<CommandSourceStack> context) {
         if (context.getSource().getEntity() instanceof Player player) {
             DietData data = ((DietDataHolder)player).diet$get();
-            if (data.isActive()) {
-                data.deactivate(player);
+            AttributeInstance attribute = player.getAttribute(DietAttributes.FOOD_SLOTS);
+            if (attribute.hasModifier(COMMAND_SLOTS)) {
+                attribute.removeModifier(COMMAND_SLOTS);
                 context.getSource().sendSuccess(() -> Component.literal("Deactivated"), false);
             } else {
-                data.activate(player);
-                context.getSource().sendSuccess(() -> Component.literal("Activated"), false);
+                attribute.addOrReplacePermanentModifier(new AttributeModifier(COMMAND_SLOTS, 3, AttributeModifier.Operation.ADD_VALUE));
             }
             return 1;
         }

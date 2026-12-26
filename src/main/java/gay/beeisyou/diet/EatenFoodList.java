@@ -34,10 +34,17 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
         return this.foods.get(i);
     }
 
-    public EatenFoodList(Player player) {
-        this(new ArrayList<>());
-        for (int i = 0; i < 3; i++) { // todo custom food limit
-            this.foods.add(Optional.empty());
+    public void resizeTo(Player player, int size) {
+        if (this.foods.size() != size) {
+            if (size == 0) {
+                throw new RuntimeException("Trying to resize food list to 0! Disable via DietData instead");
+            }
+            while (this.foods.size() > size) {
+                this.foods.removeLast().ifPresent(f -> f.remove(player));
+            }
+            while (this.foods.size() < size) {
+                this.foods.add(Optional.empty());
+            }
         }
     }
 

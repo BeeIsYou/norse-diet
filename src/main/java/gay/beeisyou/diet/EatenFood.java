@@ -6,6 +6,7 @@ import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -48,5 +49,9 @@ public class EatenFood {
 
     public int getTimeLeft() {
         return this.timeLeft;
+    }
+
+    public void remove(Player player) {
+        this.effects.remove(player, this);
     }
 }
