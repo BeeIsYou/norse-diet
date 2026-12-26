@@ -5,6 +5,7 @@ import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Items;
@@ -32,6 +33,7 @@ public class NorseDietFoods extends FoodDataGenerator {
         new Builder(NorseDiet.id("carrot"), 20*60*5)
                 .item(Items.CARROT)
                 .attributeEffect(Attributes.MAX_HEALTH, 2, AttributeModifier.Operation.ADD_VALUE)
+                .potionEffect(MobEffects.GLOWING, 0)
                 .apply(provider);
 
         new Builder(NorseDiet.id("honey_bottle"), 20*60*5)

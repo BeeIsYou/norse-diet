@@ -41,7 +41,7 @@ public class EatenFood {
     public static @Nullable EatenFood tryGet(ItemStack source) {
         FoodEffects effects = FoodEffectReloadListener.effectsMap.get(source.getItem());
         if (effects != null) {
-            return new EatenFood(source, effects.maxDuration(), effects);
+            return new EatenFood(source, effects.duration(), effects);
         }
         return null;
     }

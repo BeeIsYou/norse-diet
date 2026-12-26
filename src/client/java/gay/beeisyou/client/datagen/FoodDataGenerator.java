@@ -1,7 +1,9 @@
 package gay.beeisyou.client.datagen;
 
 import gay.beeisyou.diet.FoodEffects;
+import gay.beeisyou.diet.effects.AbstractFoodEffect;
 import gay.beeisyou.diet.effects.AttributeFoodEffect;
+import gay.beeisyou.diet.effects.PotionFoodEffect;
 import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
@@ -9,6 +11,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -28,7 +31,7 @@ public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffe
         private final Identifier name;
         private final int duration;
         private final List<ItemLike> items = new ArrayList<>();
-        private final List<AttributeFoodEffect> effects = new ArrayList<>();
+        private final List<AbstractFoodEffect> effects = new ArrayList<>();
 
         protected Builder(Identifier name, int duration) {
             this.name = name;
@@ -40,7 +43,7 @@ public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffe
             return this;
         }
 
-        public Builder effects(AttributeFoodEffect... effects) {
+        public Builder effects(AbstractFoodEffect... effects) {
             this.effects.addAll(List.of(effects));
             return this;
         }
@@ -72,6 +75,10 @@ public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffe
                     operation
                 )
             ));
+        }
+
+        public Builder potionEffect(Holder<MobEffect> effect, int amplifier) {
+            return this.effects(new PotionFoodEffect(effect, amplifier));
         }
     }
 }

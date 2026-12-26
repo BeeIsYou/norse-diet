@@ -1,5 +1,6 @@
 package gay.beeisyou;
 
+import gay.beeisyou.diet.effects.AbstractFoodEffect;
 import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import gay.beeisyou.networking.ClientboundDietDataPacket;
 import gay.beeisyou.networking.ClientboundFoodEffectsPacket;
@@ -18,6 +19,7 @@ public class NorseDiet implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		DietCommands.init();
+		AbstractFoodEffect.init();
 		PayloadTypeRegistry.clientboundPlay().register(ClientboundDietDataPacket.TYPE, ClientboundDietDataPacket.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ClientboundFoodEffectsPacket.TYPE, ClientboundFoodEffectsPacket.CODEC);
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("food_data"), new FoodEffectReloadListener());

@@ -2,7 +2,7 @@ package gay.beeisyou.mixin;
 
 import gay.beeisyou.NorseDiet;
 import gay.beeisyou.diet.FoodEffects;
-import gay.beeisyou.diet.effects.AttributeFoodEffect;
+import gay.beeisyou.diet.effects.AbstractFoodEffect;
 import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -29,12 +29,12 @@ public abstract class ItemStackMixin {
     private void diet$addFoodDetails(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
         FoodEffects effects = FoodEffectReloadListener.effectsMap.get(this.getItem());
         if (effects != null) {
-            int min = effects.maxDuration() / (20*60);
-            int sec = (effects.maxDuration() / 20) % 60;
+            int min = effects.duration() / (20*60);
+            int sec = (effects.duration() / 20) % 60;
             builder.accept(Component.translatable(
                     NorseDiet.lang("tooltip.when_eaten"), String.format("%d:%02d", min, sec)
             ).withStyle(ChatFormatting.GRAY));
-            for (AttributeFoodEffect effect : effects.effects()) {
+            for (AbstractFoodEffect effect : effects.effects()) {
                 effect.appendToTooltip(context, display, player, tooltipFlag, builder);
             }
         }

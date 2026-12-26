@@ -3,6 +3,7 @@
     "duration": 6000,
     "effects": [
       {
+        "type": "norse-diet:attribute",
         "attribute": "minecraft:max_health",
         "modifier": {
           "amount": 4.0,

@@ -36,7 +36,7 @@ public class DietRenderer {
         guiGraphics.blitSprite(GuiPipeline.TEXTURED, SLOT_BG, x, y, 20, 20);
         if (food != null) {
             guiGraphics.item(food.item, x + 2, y + 2);
-            float progress = Math.clamp((float) food.getTimeLeft() / food.effects.maxDuration(), 0, 1);
+            float progress = Math.clamp((float) food.getTimeLeft() / food.effects.duration(), 0, 1);
             int width = (int) Math.ceil(20 * progress);
             guiGraphics.blitSprite(GuiPipeline.TEXTURED, SLOT_FG, x, y, width, 20);
         }

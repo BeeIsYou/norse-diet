@@ -1,6 +1,6 @@
 package gay.beeisyou.diet.effects;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import gay.beeisyou.diet.EatenFood;
 import net.minecraft.core.Holder;
@@ -18,11 +18,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-public class AttributeFoodEffect extends FoodEffect {
+public class AttributeFoodEffect extends AbstractFoodEffect {
     public final Holder<Attribute> attribute;
     public final AttributeModifier modifier;
 
-    public static Codec<AttributeFoodEffect> CODEC = RecordCodecBuilder.create(instance ->
+    public static MapCodec<AttributeFoodEffect> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Attribute.CODEC.fieldOf("attribute").forGetter(f -> f.attribute),
                     AttributeModifier.CODEC.fieldOf("modifier").forGetter(f -> f.modifier)
@@ -43,13 +43,27 @@ public class AttributeFoodEffect extends FoodEffect {
     }
 
     @Override
+    public MapCodec<? extends AbstractFoodEffect> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public StreamCodec<RegistryFriendlyByteBuf, ? extends AbstractFoodEffect> streamCodec() {
+        return STREAM_CODEC;
+    }
+
+    @Override
     public void apply(Player player, EatenFood food) {
-        player.getAttribute(attribute).addOrReplacePermanentModifier(modifier);
+        if (!player.level().isClientSide()) {
+            player.getAttribute(attribute).addOrReplacePermanentModifier(modifier);
+        }
     }
 
     @Override
     public void remove(Player player, EatenFood food) {
-        player.getAttribute(attribute).removeModifier(modifier);
+        if (!player.level().isClientSide()) {
+            player.getAttribute(attribute).removeModifier(modifier);
+        }
     }
 
     @Override
