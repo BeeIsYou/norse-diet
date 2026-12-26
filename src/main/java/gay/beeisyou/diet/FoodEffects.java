@@ -16,7 +16,7 @@ import java.util.List;
 public record FoodEffects(int maxDuration, List<AttributeFoodEffect> effects) { // todo dispatch
     public static Codec<FoodEffects> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    Codec.INT.fieldOf("maxDuration").forGetter(f -> f.maxDuration),
+                    Codec.INT.fieldOf("duration").forGetter(f -> f.maxDuration),
                     AttributeFoodEffect.CODEC.listOf().fieldOf("effects").forGetter(f -> f.effects)
             ).apply(instance, FoodEffects::new)
     );

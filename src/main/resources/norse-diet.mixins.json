@@ -5,6 +5,8 @@
   "mixins": [
     "FoodDataMixin",
     "FoodPropertiesMixin",
+    "ItemStackMixin",
+    "PlayerListMixin",
     "PlayerMixin",
     "ServerPlayerMixin"
   ],

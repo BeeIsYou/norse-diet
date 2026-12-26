@@ -2,10 +2,12 @@ package gay.beeisyou.diet;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 public class EatenFood {
     public final ItemStack item;
@@ -36,8 +38,12 @@ public class EatenFood {
         this.effects = effects;
     }
 
-    public EatenFood(ItemStack source) {
-        this(source, 20*60*5, new FoodEffects(20*60*5)); // todo
+    public static @Nullable EatenFood tryGet(ItemStack source) {
+        FoodEffects effects = FoodEffectReloadListener.effectsMap.get(source.getItem());
+        if (effects != null) {
+            return new EatenFood(source, effects.maxDuration(), effects);
+        }
+        return null;
     }
 
     public int getTimeLeft() {

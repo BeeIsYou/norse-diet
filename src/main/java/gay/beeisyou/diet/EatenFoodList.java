@@ -36,23 +36,26 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
 
     public EatenFoodList(Player player) {
         this(new ArrayList<>());
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) { // todo custom food limit
             this.foods.add(Optional.empty());
         }
     }
 
-    public void setFood(int i, ItemStack itemStack, Player player) {
-        EatenFood food = new EatenFood(itemStack);
-        food.effects.apply(player, food);
-        this.foods.set(i, Optional.of(food));
+    public boolean setFood(int i, ItemStack itemStack, Player player) {
+        EatenFood food = EatenFood.tryGet(itemStack);
+        if (food != null) {
+            food.effects.apply(player, food);
+            this.foods.set(i, Optional.of(food));
+            return true;
+        }
+        return false;
     }
 
     public boolean tryConsume(ItemStack itemStack, Player player) {
         for (int i = 0; i < this.foods.size(); i++) {
             Optional<EatenFood> food = this.foods.get(i);
             if (food.isEmpty()) {
-                this.setFood(i, itemStack, player);
-                return true;
+                return this.setFood(i, itemStack, player);
             } else if (itemStack.is(food.get().item.getItem())) {
                 return false;
             }

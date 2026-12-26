@@ -19,7 +19,7 @@
 			"gay.beeisyou.client.NorseDietClient"
 		],
 		"fabric-datagen": [
-			"gay.beeisyou.client.NorseDietDataGenerator"
+			"gay.beeisyou.client.datagen.NorseDietDataGenerator"
 		]
 	},
 	"mixins": [

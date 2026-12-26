@@ -5,10 +5,18 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import gay.beeisyou.diet.EatenFood;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.TooltipDisplay;
+import org.jspecify.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 public class AttributeFoodEffect extends FoodEffect {
     public final Holder<Attribute> attribute;
@@ -42,5 +50,10 @@ public class AttributeFoodEffect extends FoodEffect {
     @Override
     public void remove(Player player, EatenFood food) {
         player.getAttribute(attribute).removeModifier(modifier);
+    }
+
+    @Override
+    public void appendToTooltip(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder) {
+        ItemAttributeModifiers.Display.attributeModifiers().apply(builder, player, this.attribute, this.modifier);
     }
 }

@@ -1,11 +1,13 @@
 package gay.beeisyou;
 
+import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import gay.beeisyou.networking.ClientboundDietDataPacket;
+import gay.beeisyou.networking.ClientboundFoodEffectsPacket;
 import net.fabricmc.api.ModInitializer;
-
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.resources.Identifier;
-
+import net.minecraft.server.packs.PackType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,9 +19,15 @@ public class NorseDiet implements ModInitializer {
 	public void onInitialize() {
 		DietCommands.init();
 		PayloadTypeRegistry.clientboundPlay().register(ClientboundDietDataPacket.TYPE, ClientboundDietDataPacket.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(ClientboundFoodEffectsPacket.TYPE, ClientboundFoodEffectsPacket.CODEC);
+		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("food_data"), new FoodEffectReloadListener());
 	}
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	public static String lang(String postKey) {
+		return MOD_ID + "." + postKey;
 	}
 }

@@ -1,0 +1,16 @@
+{
+  "effects": {
+    "duration": 6000,
+    "effects": [
+      {
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 4.0,
+          "id": "norse-diet:bread_minecraft_max_health",
+          "operation": "add_value"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:bread"
+}

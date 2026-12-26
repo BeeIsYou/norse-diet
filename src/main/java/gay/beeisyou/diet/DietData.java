@@ -39,9 +39,11 @@ public class DietData {
             }
         }
         this.foodList = foodList;
-        for (Optional<EatenFood> food : foodList.get().foods()) {
-            if (food.isPresent()) {
-                food.get().effects.apply(player, food.get());
+        if (foodList.isPresent()) {
+            for (Optional<EatenFood> food : foodList.get().foods()) {
+                if (food.isPresent()) {
+                    food.get().effects.apply(player, food.get());
+                }
             }
         }
     }
