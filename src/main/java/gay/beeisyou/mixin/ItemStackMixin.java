@@ -2,7 +2,6 @@ package gay.beeisyou.mixin;
 
 import gay.beeisyou.NorseDiet;
 import gay.beeisyou.diet.FoodEffects;
-import gay.beeisyou.diet.effects.AbstractFoodEffect;
 import gay.beeisyou.diet.itemdata.FoodEffectReloadListener;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -26,17 +25,15 @@ public abstract class ItemStackMixin {
     public abstract Item getItem();
 
     @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/TooltipFlag;isAdvanced()Z"))
-    private void diet$addFoodDetails(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
-        FoodEffects effects = FoodEffectReloadListener.effectsMap.get(this.getItem());
+    private void diet$addFoodDetails(final Item.TooltipContext context, final TooltipDisplay display, @Nullable final Player player, final TooltipFlag tooltipFlag, final Consumer<Component> builder, final CallbackInfo ci) {
+        final FoodEffects effects = FoodEffectReloadListener.effectsMap.get(this.getItem());
         if (effects != null) {
-            int min = effects.duration() / (20*60);
-            int sec = (effects.duration() / 20) % 60;
+            final int min = effects.duration() / (20*60);
+            final int sec = (effects.duration() / 20) % 60;
             builder.accept(Component.translatable(
                     NorseDiet.lang("tooltip.when_eaten"), String.format("%d:%02d", min, sec)
             ).withStyle(ChatFormatting.GRAY));
-            for (AbstractFoodEffect effect : effects.effects()) {
-                effect.appendToTooltip(context, display, player, tooltipFlag, builder);
-            }
+            effects.appendEffects(context, display, player, tooltipFlag, builder);
         }
     }
 }

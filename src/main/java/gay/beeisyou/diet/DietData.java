@@ -74,6 +74,10 @@ public class DietData {
         }
     }
 
+    public void tick(final Player player) {
+        this.foodList.ifPresent(eatenFoodList -> eatenFoodList.tick(player));
+    }
+
     public void readAdditionalSaveData(final ValueInput input) {
          this.foodList = input.read("norse_diet:foodList", EatenFoodList.CODEC);
     }

@@ -126,5 +126,10 @@ public class NorseDietFoods extends FoodDataGenerator {
         new Builder(Items.HONEY_BOTTLE, minute * 10)
                 .attributeEffect(MOVEMENT_SPEED, 0.25, ADD_MULTIPLIED_BASE)
                 .apply(provider);
+
+        new Builder(Items.BREAD, minute * 5)
+                .attributeEffect(MAX_HEALTH, 4, ADD_VALUE)
+                .attributeEffect(HEALTH_PER_MINUTE, 3, ADD_VALUE)
+                .apply(provider);
     }
 }

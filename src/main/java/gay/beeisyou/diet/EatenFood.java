@@ -33,14 +33,14 @@ public class EatenFood {
             EatenFood::new
     );
 
-    public EatenFood(ItemStack source, int timeLeft, FoodEffects effects) {
+    public EatenFood(final ItemStack source, final int timeLeft, final FoodEffects effects) {
         this.item = source;
         this.timeLeft = timeLeft;
         this.effects = effects;
     }
 
-    public static @Nullable EatenFood tryGet(ItemStack source) {
-        FoodEffects effects = FoodEffectReloadListener.effectsMap.get(source.getItem());
+    public static @Nullable EatenFood tryGet(final ItemStack source) {
+        final FoodEffects effects = FoodEffectReloadListener.effectsMap.get(source.getItem());
         if (effects != null) {
             return new EatenFood(source, effects.duration(), effects);
         }
@@ -51,7 +51,12 @@ public class EatenFood {
         return this.timeLeft;
     }
 
-    public void remove(Player player) {
+    public void remove(final Player player) {
         this.effects.remove(player, this);
+    }
+
+    public void tick(final Player player) {
+        this.effects.tick(player, this);
+        this.timeLeft--;
     }
 }

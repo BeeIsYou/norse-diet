@@ -41,7 +41,7 @@ public abstract class AbstractFoodEffect {
                     Function.identity()
             );
 
-    public static void register(Identifier identifier, MapCodec<? extends AbstractFoodEffect> codec, StreamCodec<RegistryFriendlyByteBuf, ? extends AbstractFoodEffect> streamCodec) {
+    public static void register(final Identifier identifier, final MapCodec<? extends AbstractFoodEffect> codec, final StreamCodec<RegistryFriendlyByteBuf, ? extends AbstractFoodEffect> streamCodec) {
         Registry.register(DISPATCH_CODEC_REGISTRY, identifier, codec);
         Registry.register(DISPATCH_STREAM_CODEC_REGISTRY, identifier, streamCodec);
     }
@@ -53,8 +53,8 @@ public abstract class AbstractFoodEffect {
 
     public abstract MapCodec<? extends AbstractFoodEffect> codec();
     public abstract StreamCodec<RegistryFriendlyByteBuf, ? extends AbstractFoodEffect> streamCodec();
-    public void apply(Player player, EatenFood food) {}
-    public void tick(Player player, EatenFood food) {}
-    public void remove(Player player, EatenFood food) {}
-    public void appendToTooltip(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder) {}
+    public void apply(final Player player, final EatenFood food) {}
+    public void tick(final Player player, final EatenFood food) {}
+    public void remove(final Player player, final EatenFood food) {}
+    public void appendToTooltip(final Item.TooltipContext context, final TooltipDisplay display, @Nullable final Player player, final TooltipFlag tooltipFlag, final Consumer<Component> builder) {}
 }

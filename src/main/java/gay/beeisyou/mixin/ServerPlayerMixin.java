@@ -1,6 +1,7 @@
 package gay.beeisyou.mixin;
 
 import com.mojang.authlib.GameProfile;
+import gay.beeisyou.diet.DietData;
 import gay.beeisyou.mixinterface.DietDataHolder;
 import gay.beeisyou.networking.ClientboundDietDataPacket;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -20,12 +21,13 @@ public abstract class ServerPlayerMixin extends Player {
 
     @Inject(method = "doTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;getHealth()F", ordinal = 0))
     private void diet$syncFood(CallbackInfo ci) {
-        ((DietDataHolder)this).diet$get().setFoodListSize(this);
+        DietData data = ((DietDataHolder)this).diet$get();
+        data.setFoodListSize(this);
+        data.tick(this);
+
         // todo no packet spam
         ServerPlayNetworking.send((ServerPlayer)(Object)this,
-            new ClientboundDietDataPacket(
-                    ((DietDataHolder)this).diet$get().getFoodList()
-            )
+            new ClientboundDietDataPacket(data.getFoodList())
         );
     }
 }

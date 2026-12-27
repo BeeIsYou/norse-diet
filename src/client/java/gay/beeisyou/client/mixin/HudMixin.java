@@ -3,6 +3,7 @@ package gay.beeisyou.client.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import gay.beeisyou.client.DietConfig;
 import gay.beeisyou.client.gui.DietRenderer;
 import gay.beeisyou.mixinterface.DietDataHolder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -33,7 +34,7 @@ public abstract class HudMixin {
     private void diet$drawFoodStats(ProfilerFiller instance, Operation<Void> original,
                                     @Local(name = "player") Player player, @Local(argsOnly = true) GuiGraphicsExtractor guiGraphics) {
         if (((DietDataHolder)this.getCameraPlayer()).diet$get().isActive()) {
-            DietRenderer.renderListHud(player, guiGraphics);
+            DietRenderer.renderListHud(player, guiGraphics, DietConfig.POSITION);
         }
 
         original.call(instance);

@@ -1,16 +1,19 @@
 {
-	"required": true,
-	"package": "gay.beeisyou.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	},
-	"mixins": [
-		"HudMixin"
-	]
+  "required": true,
+  "package": "gay.beeisyou.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "AbstractContainerScreenMixin",
+    "AbstractRecipeBookScreenMixin",
+    "HudMixin",
+    "InventoryScreenMixin"
+  ]
 }

@@ -22,7 +22,7 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
                     .apply(ByteBufCodecs.list())
                     .map(EatenFoodList::new, EatenFoodList::foods);
 
-    public EatenFoodList(List<Optional<EatenFood>> foods) {
+    public EatenFoodList(final List<Optional<EatenFood>> foods) {
         this.foods = new ArrayList<>(foods);
     }
 
@@ -30,11 +30,11 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
         return this.foods.size();
     }
 
-    public Optional<EatenFood> get(int i) {
+    public Optional<EatenFood> get(final int i) {
         return this.foods.get(i);
     }
 
-    public void resizeTo(Player player, int size) {
+    public void resizeTo(final Player player, final int size) {
         if (this.foods.size() != size) {
             if (size == 0) {
                 throw new RuntimeException("Trying to resize food list to 0! Disable via DietData instead");
@@ -48,8 +48,8 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
         }
     }
 
-    public boolean setFood(int i, ItemStack itemStack, Player player) {
-        EatenFood food = EatenFood.tryGet(itemStack);
+    public boolean setFood(final int i, final ItemStack itemStack, final Player player) {
+        final EatenFood food = EatenFood.tryGet(itemStack);
         if (food != null) {
             food.effects.apply(player, food);
             this.foods.set(i, Optional.of(food));
@@ -58,9 +58,9 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
         return false;
     }
 
-    public boolean tryConsume(ItemStack itemStack, Player player) {
+    public boolean tryConsume(final ItemStack itemStack, final Player player) {
         for (int i = 0; i < this.foods.size(); i++) {
-            Optional<EatenFood> food = this.foods.get(i);
+            final Optional<EatenFood> food = this.foods.get(i);
             if (food.isEmpty()) {
                 return this.setFood(i, itemStack, player);
             } else if (itemStack.is(food.get().item.getItem())) {
@@ -69,5 +69,27 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
         }
 
         return false;
+    }
+
+    public void tick(final Player player) {
+        for (final Optional<EatenFood> food : this.foods) {
+            food.ifPresent(eatenFood -> eatenFood.tick(player));
+        }
+        int realI = 0;
+        for (int i = 0; i < this.foods.size(); i++) {
+            final Optional<EatenFood> food = this.foods.get(i);
+            if (food.isPresent()) {
+                if (food.get().getTimeLeft() <= 0) {
+                    this.foods.set(i, Optional.empty());
+                    food.get().remove(player);
+                } else {
+                    if (realI != i) {
+                        this.foods.set(realI, food);
+                        this.foods.set(i, Optional.empty());
+                    }
+                    realI++;
+                }
+            }
+        }
     }
 }
