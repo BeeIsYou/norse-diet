@@ -1,0 +1,17 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.25,
+          "id": "norse_diet:cooked_porkchop_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cooked_porkchop"
+}

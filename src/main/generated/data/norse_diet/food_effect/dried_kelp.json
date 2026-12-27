@@ -1,0 +1,17 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:oxygen_bonus",
+        "modifier": {
+          "amount": 1.0,
+          "id": "norse_diet:dried_kelp_minecraft_oxygen_bonus",
+          "operation": "add_value"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:dried_kelp"
+}

@@ -1,0 +1,22 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "norse_diet:health_per_minute",
+        "modifier": {
+          "amount": 6.0,
+          "id": "norse_diet:glow_berries_norse_diet_health_per_minute",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:potion",
+        "amplifier": 0,
+        "effect": "minecraft:glowing"
+      }
+    ]
+  },
+  "food": "minecraft:glow_berries"
+}

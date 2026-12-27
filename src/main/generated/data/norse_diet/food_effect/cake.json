@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:movement_speed",
+        "modifier": {
+          "amount": 0.3,
+          "id": "norse_diet:cake_minecraft_movement_speed",
+          "operation": "add_multiplied_base"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:mining_efficiency",
+        "modifier": {
+          "amount": 0.5,
+          "id": "norse_diet:cake_minecraft_mining_efficiency",
+          "operation": "add_multiplied_total"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cake"
+}

@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.15,
+          "id": "norse_diet:cooked_mutton_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "norse_diet:damage_taken",
+        "modifier": {
+          "amount": -0.05,
+          "id": "norse_diet:cooked_mutton_norse_diet_damage_taken",
+          "operation": "add_multiplied_total"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cooked_mutton"
+}

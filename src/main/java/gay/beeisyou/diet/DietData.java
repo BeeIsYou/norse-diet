@@ -25,7 +25,7 @@ public class DietData {
         this.foodList = Optional.empty();
     }
 
-    public DietData(Optional<EatenFoodList> foodList) {
+    public DietData(final Optional<EatenFoodList> foodList) {
         this.foodList = foodList;
     }
 
@@ -33,9 +33,9 @@ public class DietData {
         return this.foodList;
     }
 
-    public void replaceFoodList(Optional<EatenFoodList> foodList, Player player) {
+    public void replaceFoodList(final Optional<EatenFoodList> foodList, final Player player) {
         if (this.isActive()) {
-            for (Optional<EatenFood> food : this.foodList.get().foods()) {
+            for (final Optional<EatenFood> food : this.foodList.get().foods()) {
                 if (food.isPresent()) {
                     food.get().effects.remove(player, food.get());
                 }
@@ -43,7 +43,7 @@ public class DietData {
         }
         this.foodList = foodList;
         if (foodList.isPresent()) {
-            for (Optional<EatenFood> food : foodList.get().foods()) {
+            for (final Optional<EatenFood> food : foodList.get().foods()) {
                 if (food.isPresent()) {
                     food.get().effects.apply(player, food.get());
                 }
@@ -55,11 +55,11 @@ public class DietData {
         return this.foodList.isPresent();
     }
 
-    public void setFoodListSize(Player player) {
-        int size = Mth.floor(player.getAttribute(DietAttributes.FOOD_SLOTS).getValue());
+    public void setFoodListSize(final Player player) {
+        final int size = Mth.floor(player.getAttribute(DietAttributes.FOOD_SLOTS).getValue());
         if (size == 0) {
             if (this.foodList.isPresent()) {
-                for (Optional<EatenFood> food : this.foodList.get().foods()) {
+                for (final Optional<EatenFood> food : this.foodList.get().foods()) {
                     food.ifPresent(eatenFood -> eatenFood.remove(player));
                 }
             }
@@ -75,10 +75,10 @@ public class DietData {
     }
 
     public void readAdditionalSaveData(final ValueInput input) {
-         this.foodList = input.read("norse-diet:foodList", EatenFoodList.CODEC);
+         this.foodList = input.read("norse_diet:foodList", EatenFoodList.CODEC);
     }
 
     public void addAdditionalSaveData(final ValueOutput output) {
-        this.foodList.ifPresent(eatenFoodList -> output.store("norse-diet:foodList", EatenFoodList.CODEC, eatenFoodList));
+        this.foodList.ifPresent(eatenFoodList -> output.store("norse_diet:foodList", EatenFoodList.CODEC, eatenFoodList));
     }
 }

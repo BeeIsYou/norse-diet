@@ -15,7 +15,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"norse-diet" {
+		"norse_diet" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -25,7 +25,7 @@ loom {
 fabricApi {
 	configureDataGeneration {
 		client = true
-		modId = "norse-diet"
+		modId = "norse_diet"
 	}
 }
 

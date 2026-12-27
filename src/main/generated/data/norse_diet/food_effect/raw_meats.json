@@ -1,0 +1,22 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.1,
+          "id": "norse_diet:raw_meats_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": [
+    "minecraft:beef",
+    "minecraft:porkchop",
+    "minecraft:mutton",
+    "minecraft:rabbit"
+  ]
+}

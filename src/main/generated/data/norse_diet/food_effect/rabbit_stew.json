@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 6.0,
+          "id": "norse_diet:rabbit_stew_minecraft_max_health",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.2,
+          "id": "norse_diet:rabbit_stew_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:rabbit_stew"
+}

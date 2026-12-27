@@ -1,0 +1,21 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "norse_diet:damage_taken",
+        "modifier": {
+          "amount": -0.1,
+          "id": "norse_diet:basic_veggies_norse_diet_damage_taken",
+          "operation": "add_multiplied_total"
+        }
+      }
+    ]
+  },
+  "food": [
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot"
+  ]
+}

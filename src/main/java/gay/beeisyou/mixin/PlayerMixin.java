@@ -25,24 +25,22 @@ public class PlayerMixin implements DietDataHolder {
     }
 
     @Override
-    public void diet$set(DietData data) {
+    public void diet$set(final DietData data) {
         this.diet$foodData = data;
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void diet$readFoodData(ValueInput input, CallbackInfo ci) {
+    private void diet$readFoodData(final ValueInput input, final CallbackInfo ci) {
         this.diet$foodData.readAdditionalSaveData(input);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void diet$addFoodData(ValueOutput output, CallbackInfo ci) {
+    private void diet$addFoodData(final ValueOutput output, final CallbackInfo ci) {
         this.diet$foodData.addAdditionalSaveData(output);
     }
 
     @Inject(method = "createAttributes", at = @At("TAIL"))
-    private static void diet$addAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-        cir.getReturnValue()
-                .add(DietAttributes.FOOD_SLOTS, 0)
-                .add(DietAttributes.HEALTH_PER_MINUTE, 0);
+    private static void diet$addAttributes(final CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        DietAttributes.addPlayerAttributes(cir.getReturnValue());
     }
 }

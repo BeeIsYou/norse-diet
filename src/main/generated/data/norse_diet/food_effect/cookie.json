@@ -1,0 +1,17 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:movement_speed",
+        "modifier": {
+          "amount": 0.3,
+          "id": "norse_diet:cookie_minecraft_movement_speed",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cookie"
+}

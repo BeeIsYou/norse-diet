@@ -1,0 +1,17 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:movement_speed",
+        "modifier": {
+          "amount": 0.25,
+          "id": "norse_diet:honey_bottle_minecraft_movement_speed",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:honey_bottle"
+}

@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "norse-diet",
+	"id": "norse_diet",
 	"version": "${version}",
 	"name": "Norse Diet",
 	"description": "Adds Valheims food system into Minecraft",
@@ -9,7 +9,7 @@
 	],
 	"contact": {},
 	"license": "MIT",
-	"icon": "assets/norse-diet/icon.png",
+	"icon": "assets/norse_diet/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -23,9 +23,9 @@
 		]
 	},
 	"mixins": [
-		"norse-diet.mixins.json",
+		"norse_diet.mixins.json",
 		{
-			"config": "norse-diet.client.mixins.json",
+			"config": "norse_diet.client.mixins.json",
 			"environment": "client"
 		}
 	],

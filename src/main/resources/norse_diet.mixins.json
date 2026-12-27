@@ -3,6 +3,7 @@
   "package": "gay.beeisyou.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "CakeBlockMixin",
     "FoodDataMixin",
     "FoodPropertiesMixin",
     "ItemStackMixin",

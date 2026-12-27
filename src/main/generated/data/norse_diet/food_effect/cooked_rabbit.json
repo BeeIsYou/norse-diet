@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.15,
+          "id": "norse_diet:cooked_rabbit_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:luck",
+        "modifier": {
+          "amount": 1.0,
+          "id": "norse_diet:cooked_rabbit_minecraft_luck",
+          "operation": "add_value"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cooked_rabbit"
+}

@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 2.0,
+          "id": "norse_diet:golden_carrot_minecraft_max_health",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "norse_diet:damage_taken",
+        "modifier": {
+          "amount": -0.3,
+          "id": "norse_diet:golden_carrot_norse_diet_damage_taken",
+          "operation": "add_multiplied_total"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:golden_carrot"
+}

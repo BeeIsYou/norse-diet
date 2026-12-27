@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.15,
+          "id": "norse_diet:cooked_chicken_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:movement_speed",
+        "modifier": {
+          "amount": 0.1,
+          "id": "norse_diet:cooked_chicken_minecraft_movement_speed",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cooked_chicken"
+}

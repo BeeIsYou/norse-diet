@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 8.0,
+          "id": "norse_diet:mushroom_stew_minecraft_max_health",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "norse_diet:health_per_minute",
+        "modifier": {
+          "amount": 2.0,
+          "id": "norse_diet:mushroom_stew_norse_diet_health_per_minute",
+          "operation": "add_value"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:mushroom_stew"
+}

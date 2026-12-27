@@ -1,0 +1,26 @@
+{
+  "effects": {
+    "duration": 12000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.15,
+          "id": "norse_diet:cooked_beef_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 4.0,
+          "id": "norse_diet:cooked_beef_minecraft_max_health",
+          "operation": "add_value"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:cooked_beef"
+}

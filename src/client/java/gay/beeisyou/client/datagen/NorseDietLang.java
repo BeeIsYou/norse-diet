@@ -9,14 +9,15 @@ import net.minecraft.core.HolderLookup;
 import java.util.concurrent.CompletableFuture;
 
 public class NorseDietLang extends FabricLanguageProvider {
-    protected NorseDietLang(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    protected NorseDietLang(final FabricPackOutput packOutput, final CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(packOutput, registryLookup);
     }
 
     @Override
-    public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
+    public void generateTranslations(final HolderLookup.Provider registryLookup, final TranslationBuilder translationBuilder) {
         translationBuilder.add(NorseDiet.lang("tooltip.when_eaten"), "(%s) When Eaten:");
         translationBuilder.addAttribute(DietAttributes.FOOD_SLOTS, "Food Slots");
         translationBuilder.addAttribute(DietAttributes.HEALTH_PER_MINUTE, "Health Per Minute");
+        translationBuilder.addAttribute(DietAttributes.DAMAGE_TAKEN, "Damage Taken");
     }
 }

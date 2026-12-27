@@ -1,0 +1,21 @@
+{
+  "effects": {
+    "duration": 3600,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:water_movement_efficiency",
+        "modifier": {
+          "amount": 0.33,
+          "id": "norse_diet:raw_fishes_minecraft_water_movement_efficiency",
+          "operation": "add_value"
+        }
+      }
+    ]
+  },
+  "food": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish"
+  ]
+}

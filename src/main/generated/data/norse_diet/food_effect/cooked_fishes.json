@@ -1,0 +1,38 @@
+{
+  "effects": {
+    "duration": 6000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 2.0,
+          "id": "norse_diet:cooked_fishes_minecraft_max_health",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:water_movement_efficiency",
+        "modifier": {
+          "amount": 0.15,
+          "id": "norse_diet:cooked_fishes_minecraft_water_movement_efficiency",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:attack_damage",
+        "modifier": {
+          "amount": 0.1,
+          "id": "norse_diet:cooked_fishes_minecraft_attack_damage",
+          "operation": "add_multiplied_base"
+        }
+      }
+    ]
+  },
+  "food": [
+    "minecraft:cooked_cod",
+    "minecraft:cooked_salmon"
+  ]
+}

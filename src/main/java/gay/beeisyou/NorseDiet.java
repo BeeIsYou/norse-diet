@@ -13,7 +13,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class NorseDiet implements ModInitializer {
-	public static final String MOD_ID = "norse-diet";
+	public static final String MOD_ID = "norse_diet";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
@@ -26,11 +26,11 @@ public class NorseDiet implements ModInitializer {
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(id("food_data"), new FoodEffectReloadListener());
 	}
 
-	public static Identifier id(String path) {
+	public static Identifier id(final String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public static String lang(String postKey) {
+	public static String lang(final String postKey) {
 		return MOD_ID + "." + postKey;
 	}
 }

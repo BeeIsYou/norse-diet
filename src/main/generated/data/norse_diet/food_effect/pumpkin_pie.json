@@ -1,0 +1,35 @@
+{
+  "effects": {
+    "duration": 6000,
+    "effects": [
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:movement_speed",
+        "modifier": {
+          "amount": 0.2,
+          "id": "norse_diet:pumpkin_pie_minecraft_movement_speed",
+          "operation": "add_multiplied_base"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "minecraft:max_health",
+        "modifier": {
+          "amount": 2.0,
+          "id": "norse_diet:pumpkin_pie_minecraft_max_health",
+          "operation": "add_value"
+        }
+      },
+      {
+        "type": "norse_diet:attribute",
+        "attribute": "norse_diet:damage_taken",
+        "modifier": {
+          "amount": -0.1,
+          "id": "norse_diet:pumpkin_pie_norse_diet_damage_taken",
+          "operation": "add_multiplied_total"
+        }
+      }
+    ]
+  },
+  "food": "minecraft:pumpkin_pie"
+}
