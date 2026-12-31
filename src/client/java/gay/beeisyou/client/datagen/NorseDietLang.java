@@ -1,6 +1,7 @@
 package gay.beeisyou.client.datagen;
 
 import gay.beeisyou.DietAttributes;
+import gay.beeisyou.DietTags;
 import gay.beeisyou.NorseDiet;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -21,5 +22,6 @@ public class NorseDietLang extends FabricLanguageProvider {
         translationBuilder.addAttribute(DietAttributes.FOOD_SLOTS, "Food Slots");
         translationBuilder.addAttribute(DietAttributes.HEALTH_PER_MINUTE, "Health Per Minute");
         translationBuilder.addAttribute(DietAttributes.DAMAGE_TAKEN, "Damage Taken");
+        translationBuilder.add(DietTags.DIET_CLEANSER, "Food Effect Clearer");
     }
 }

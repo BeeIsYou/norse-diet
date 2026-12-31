@@ -4,5 +4,6 @@
   "norse_diet.attribute.name.health_per_minute": "Health Per Minute",
   "norse_diet.tooltip.clears_effects": "Clears All Food Effects",
   "norse_diet.tooltip.when_eaten": "When Eaten:",
-  "norse_diet.tooltip.when_eaten_timer": "(%s) When Eaten:"
+  "norse_diet.tooltip.when_eaten_timer": "(%s) When Eaten:",
+  "tag.item.norse_diet.diet_cleanser": "Food Effect Clearer"
 }
