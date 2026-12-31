@@ -15,7 +15,9 @@ public class NorseDietLang extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(final HolderLookup.Provider registryLookup, final TranslationBuilder translationBuilder) {
-        translationBuilder.add(NorseDiet.lang("tooltip.when_eaten"), "(%s) When Eaten:");
+        translationBuilder.add(NorseDiet.lang("tooltip.when_eaten_timer"), "(%s) When Eaten:");
+        translationBuilder.add(NorseDiet.lang("tooltip.when_eaten"), "When Eaten:");
+        translationBuilder.add(NorseDiet.lang("tooltip.clears_effects"), "Clears All Food Effects");
         translationBuilder.addAttribute(DietAttributes.FOOD_SLOTS, "Food Slots");
         translationBuilder.addAttribute(DietAttributes.HEALTH_PER_MINUTE, "Health Per Minute");
         translationBuilder.addAttribute(DietAttributes.DAMAGE_TAKEN, "Damage Taken");

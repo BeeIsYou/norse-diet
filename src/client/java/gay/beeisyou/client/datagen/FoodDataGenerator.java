@@ -26,7 +26,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
 public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffectReloadListener.FoodEffectListing> {
-    public FoodDataGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+    public FoodDataGenerator(final FabricPackOutput output, final CompletableFuture<HolderLookup.Provider> provider) {
         super(output, provider, PackOutput.Target.DATA_PACK, "food_effect", FoodEffectReloadListener.FoodEffectListing.CODEC);
     }
 
@@ -36,23 +36,23 @@ public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffe
         private final List<ItemLike> items = new ArrayList<>();
         private final List<AbstractFoodEffect> effects = new ArrayList<>();
 
-        protected Builder(Identifier name, int duration) {
+        protected Builder(final Identifier name, final int duration) {
             this.name = name;
             this.duration = duration;
         }
 
-        protected Builder(Item item, int duration) {
+        protected Builder(final Item item, final int duration) {
             this.name = NorseDiet.id(BuiltInRegistries.ITEM.getKey(item).getPath());
             this.duration = duration;
             this.item(item);
         }
 
-        public Builder item(ItemLike... items) {
+        public Builder item(final ItemLike... items) {
             this.items.addAll(List.of(items));
             return this;
         }
 
-        public Builder effects(AbstractFoodEffect... effects) {
+        public Builder effects(final AbstractFoodEffect... effects) {
             this.effects.addAll(List.of(effects));
             return this;
         }
@@ -65,14 +65,14 @@ public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffe
             return new FoodEffects(this.duration, this.effects);
         }
 
-        public void apply(BiConsumer<Identifier, FoodEffectReloadListener.FoodEffectListing> provider) {
+        public void apply(final BiConsumer<Identifier, FoodEffectReloadListener.FoodEffectListing> provider) {
             provider.accept(this.name, new FoodEffectReloadListener.FoodEffectListing(
                     this.buildItems(), this.buildEffects()
             ));
         }
 
-        public Builder attributeEffect(Holder<Attribute> attribute, double value, AttributeModifier.Operation operation) {
-            Identifier attributeID = attribute.unwrapKey().get().identifier();
+        public Builder attributeEffect(final Holder<Attribute> attribute, final double value, final AttributeModifier.Operation operation) {
+            final Identifier attributeID = attribute.unwrapKey().get().identifier();
             return this.effects(new AttributeFoodEffect(
                 attribute,
                 new AttributeModifier(
@@ -86,7 +86,7 @@ public abstract class FoodDataGenerator extends FabricCodecDataProvider<FoodEffe
             ));
         }
 
-        public Builder potionEffect(Holder<MobEffect> effect, int amplifier) {
+        public Builder potionEffect(final Holder<MobEffect> effect, final int amplifier) {
             return this.effects(new PotionFoodEffect(effect, amplifier));
         }
     }

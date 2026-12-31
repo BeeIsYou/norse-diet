@@ -2,5 +2,7 @@
   "norse_diet.attribute.name.damage_taken": "Damage Taken",
   "norse_diet.attribute.name.food_slots": "Food Slots",
   "norse_diet.attribute.name.health_per_minute": "Health Per Minute",
-  "norse_diet.tooltip.when_eaten": "(%s) When Eaten:"
+  "norse_diet.tooltip.clears_effects": "Clears All Food Effects",
+  "norse_diet.tooltip.when_eaten": "When Eaten:",
+  "norse_diet.tooltip.when_eaten_timer": "(%s) When Eaten:"
 }

@@ -1,6 +1,7 @@
 package gay.beeisyou.diet;
 
 import com.mojang.serialization.Codec;
+import gay.beeisyou.DietTags;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -51,6 +52,7 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
     public boolean setFood(final int i, final ItemStack itemStack, final Player player) {
         final EatenFood food = EatenFood.tryGet(itemStack);
         if (food != null) {
+            this.foods.get(i).ifPresent(oldFood -> oldFood.remove(player));
             food.effects.apply(player, food);
             this.foods.set(i, Optional.of(food));
             return true;
@@ -58,17 +60,44 @@ public record EatenFoodList(List<Optional<EatenFood>> foods) {
         return false;
     }
 
+    public boolean canConsume(final ItemStack itemStack, final Player player) {
+        if (itemStack.is(DietTags.DIET_CLEANSER)) {
+            return true;
+        }
+
+        for (final Optional<EatenFood> food : this.foods) {
+            if (food.isPresent()) {
+                if (food.get().item.is(itemStack.getItem())) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean tryConsume(final ItemStack itemStack, final Player player) {
+        if (itemStack.is(DietTags.DIET_CLEANSER)) {
+            this.clear(player);
+            return true;
+        }
+
         for (int i = 0; i < this.foods.size(); i++) {
             final Optional<EatenFood> food = this.foods.get(i);
-            if (food.isEmpty()) {
+            if (food.isEmpty() || itemStack.is(food.get().item.getItem())) {
                 return this.setFood(i, itemStack, player);
-            } else if (itemStack.is(food.get().item.getItem())) {
-                return false;
             }
         }
 
         return false;
+    }
+
+    private void clear(final Player player) {
+        this.foods.replaceAll(food -> {
+            food.ifPresent(eatenFood -> eatenFood.remove(player));
+            return Optional.empty();
+        });
     }
 
     public void tick(final Player player) {
